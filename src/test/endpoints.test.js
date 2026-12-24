@@ -74,6 +74,13 @@ describe('2.16 endpoint construction', () => {
       expect(req.calls[0].path).toBe('/templates/T-abc123/')
     })
 
+    it('validate() GETs /templates/{id}/validate/', () => {
+      const req = mockRequest()
+      TemplateSubClient(req).validate('T-abc123')
+      expect(req.calls[0].method).toBe('get')
+      expect(req.calls[0].path).toBe('/templates/T-abc123/validate/')
+    })
+
     it('createPreparationSession() POSTs /templates/preparation_session/', () => {
       const req = mockRequest()
       const data = { allowed_data_flow_tags: ['customer_name', 'acme:*'] }
@@ -105,6 +112,7 @@ describe('2.16 endpoint construction', () => {
       expect(typeof client.bundles.validate).toBe('function')
       expect(typeof client.templates.update).toBe('function')
       expect(typeof client.templates.delete).toBe('function')
+      expect(typeof client.templates.validate).toBe('function')
       expect(typeof client.templates.createPreparationSession).toBe('function')
       expect(typeof client.bundles.createPreparationSession).toBe('function')
     })

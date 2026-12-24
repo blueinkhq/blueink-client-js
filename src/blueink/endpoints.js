@@ -32,6 +32,7 @@ const TEMPLATES = {
   RETRIEVE: (templateId) => `/templates/${templateId}/`,
   UPDATE: (templateId) => `/templates/${templateId}/`,
   DELETE: (templateId) => `/templates/${templateId}/`,
+  VALIDATE: (templateId) => `/templates/${templateId}/validate/`,
   CREATE_PREPARATION_SESSION: '/templates/preparation_session/'
 }
 

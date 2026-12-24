@@ -38,6 +38,16 @@ const TemplateSubClient = (request) => {
       request.delete(TEMPLATES.DELETE(templateId)),
 
     /**
+         * Validate a Document Template (GET). Returns every validation message
+         * explaining why the template cannot be used, or an empty array when
+         * the template is valid.
+         * @param {string} templateId - The ID that uniquely identifies the Template.
+         * @returns Array of validation message strings.
+         */
+    validate: (templateId) =>
+      request.get(TEMPLATES.VALIDATE(templateId)),
+
+    /**
          * Create an embedded Document Template preparation session.
          * Pass `allowed_data_flow_tags` as exact tag names or namespace-prefix
          * patterns such as `acme:*`. An empty list allows no tags.
