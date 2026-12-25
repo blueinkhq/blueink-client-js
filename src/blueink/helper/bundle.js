@@ -285,7 +285,9 @@ class BundleHelper {
    * field layouts, signer roles, and configuration settings.
    * @param {object} envelopeTemplate - Must include valid envelope template id.
    * @param {string} envelopeTemplate.template_id - The ID of the envelope template (format: T-xxx)
-   * @param {object} [envelopeTemplate.field_values] - Field values to populate
+   * @param {Array<object>} [envelopeTemplate.field_values] - Field values to populate.
+   *   Each item requires `key` and `initial_value`, and accepts optional `document_key`
+   *   (`documents[].key`) to disambiguate a field key shared across multiple documents.
    * @returns - The envelope template configuration
    */
   addEnvelopeTemplate = (envelopeTemplate) => {
